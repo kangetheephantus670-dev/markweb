@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Registration - MARKWEB</title>
+    <link rel="stylesheet" href="registration.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>MARKWEB</h1>
+                    <span>Complete Registration</span>
+                </div>
+                <nav class="navigation">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="registration.html" class="nav-link">View Registrations</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <h1>Complete Registration Form</h1>
+                    <p>Please fill in all your details accurately. Fields marked with <span class="required">*</span> are required.</p>
+                    <div class="progress-bar">
+                        <div class="progress-step active" data-step="1">Personal</div>
+                        <div class="progress-step" data-step="2">Education</div>
+                        <div class="progress-step" data-step="3">Experience</div>
+                        <div class="progress-step" data-step="4">Review</div>
+                    </div>
+                </div>
+
+                <form id="comprehensive-form" class="registration-form">
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step active" id="step-1">
+                        <h2>Personal Information</h2>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="full-name">Full Name <span class="required">*</span></label>
+                                <input type="text" id="full-name" name="fullName" required placeholder="Enter your full name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" required placeholder="your@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 123-4567">
+                            </div>
+
+                            <div class="form-group">
+                                <label>Gender <span class="required">*</span></label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="gender" value="male" required>
+                                        <span class="radio-custom"></span>
+                                        Male
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="gender" value="female" required>
+                                        <span class="radio-custom"></span>
+                                        Female
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="gender" value="other" required>
+                                        <span class="radio-custom"></span>
+                                        Other
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="address">Full Address <span class="required">*</span></label>
+                                <textarea id="address" name="address" rows="3" required placeholder="Enter your complete address"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-next" data-next="2">Next →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Education & Qualifications -->
+                    <div class="form-step" id="step-2">
+                        <h2>Education & Qualifications</h2>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="education-level">Highest Education Level <span class="required">*</span></label>
+                                <select id="education-level" name="educationLevel" required>
+                                    <option value="">Select education level</option>
+                                    <option value="high-school">High School</option>
+                                    <option value="associate">Associate Degree</option>
+                                    <option value="bachelor">Bachelor's Degree</option>
+                                    <option value="master">Master's Degree</option>
+                                    <option value="doctorate">Doctorate</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="field-study">Field of Study</label>
+                                <input type="text" id="field-study" name="fieldStudy" placeholder="e.g., Computer Science">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="institution">Institution <span class="required">*</span></label>
+                                <input type="text" id="institution" name="institution" required placeholder="University/College name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="graduation-year">Graduation Year</label>
+                                <input type="number" id="graduation-year" name="graduationYear" min="1950" max="2030" placeholder="YYYY">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-prev" data-prev="1">← Previous</button>
+                            <button type="button" class="btn-next" data-next="3">Next →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Work Experience -->
+                    <div class="form-step" id="step-3">
+                        <h2>Work Experience</h2>
+
+                        <div class="experience-section">
+                            <div id="experience-entries">
+                                <div class="experience-entry">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label>Job Title <span class="required">*</span></label>
+                                            <input type="text" name="experience[0][jobTitle]" required placeholder="e.g., Software Engineer">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Company <span class="required">*</span></label>
+                                            <input type="text" name="experience[0][company]" required placeholder="Company name">
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Start Date <span class="required">*</span></label>
+                                            <input type="month" name="experience[0][startDate]" required>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>End Date</label>
+                                            <input type="month" name="experience[0][endDate]">
+                                            <label class="checkbox-inline">
+                                                <input type="checkbox" name="experience[0][current]" value="true">
+                                                <span class="checkbox-custom small"></span>
+                                                Currently working here
+                                            </label>
+                                        </div>
+
+                                        <div class="form-group full-width">
+                                            <label>Responsibilities</label>
+                                            <textarea name="experience[0][responsibilities]" rows="3" placeholder="Describe your key responsibilities"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-add-experience" id="add-experience">
+                                + Add Another Experience
+                            </button>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-prev" data-prev="2">← Previous</button>
+                            <button type="button" class="btn-next" data-next="4">Next →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Review & Submit -->
+                    <div class="form-step" id="step-4">
+                        <h2>Review & Submit</h2>
+                        
+                        <div class="review-section">
+                            <h3>Please review your information before submitting</h3>
+                            
+                            <div class="review-summary">
+                                <div class="review-item">
+                                    <strong>Personal Information:</strong>
+                                    <div id="review-personal"></div>
+                                </div>
+                                
+                                <div class="review-item">
+                                    <strong>Education:</strong>
+                                    <div id="review-education"></div>
+                                </div>
+                                
+                                <div class="review-item">
+                                    <strong>Work Experience:</strong>
+                                    <div id="review-experience"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-prev" data-prev="3">← Previous</button>
+                            <button type="submit" class="btn-submit">Submit Registration</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+
+    <script src="registration.js"></script>
+</body>
+</html>

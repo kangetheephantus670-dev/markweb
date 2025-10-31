@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful - MARKWEB</title>
+    <link rel="stylesheet" href="success.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>MARKWEB</h1>
+                    <span>Registration Successful</span>
+                </div>
+                <nav class="navigation">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About Us</a>
+                    <a href="registration.html" class="nav-link">New Registration</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="success-container">
+                <div class="success-card">
+                    <div class="success-icon">✓</div>
+                    <h1>Registration Successful!</h1>
+                    <p>Thank you for completing your registration with MARKWEB. Your information has been successfully submitted.</p>
+                    
+                    <div class="confirmation-details">
+                        <div class="confirmation-item">
+                            <strong>Confirmation ID:</strong>
+                            <span>MWB-2024-001234</span>
+                        </div>
+                        <div class="confirmation-item">
+                            <strong>Submission Date:</strong>
+                            <span id="submission-date">Loading...</span>
+                        </div>
+                        <div class="confirmation-item">
+                            <strong>Status:</strong>
+                            <span class="status-completed">Completed</span>
+                        </div>
+                    </div>
+
+                    <div class="next-steps">
+                        <h2>What's Next?</h2>
+                        <ul>
+                            <li>You will receive a confirmation email shortly</li>
+                            <li>Our team will review your application within 2-3 business days</li>
+                            <li>You can track your application status using your Confirmation ID</li>
+                            <li>For any queries, contact us at support@markweb.com</li>
+                        </ul>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="registration.html" class="btn btn-primary">
+                            Submit Another Registration
+                        </a>
+                        <a href="index.html" class="btn btn-secondary">
+                            Return to Homepage
+                        </a>
+                        <button onclick="printConfirmation()" class="btn btn-success">
+    Print Confirmation
+</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 MARKWEB. All rights reserved.</p>
+                <p>Contact: support@markweb.com | Phone: +25492048768</p>
+            </div>
+        </footer>
+    </div>
+
+    <link rel="stylesheet" href="styles.css">
+<script src="success.js"></script>
+</body>
+</html>

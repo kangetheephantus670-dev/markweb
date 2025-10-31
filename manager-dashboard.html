@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard - MARKWEB</title>
+    <link rel="stylesheet" href="manager-dashboard.css">
+</head>
+<body>
+   
+    <!-- Session Timeout Modal -->
+    <div id="sessionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🕒 Session Timeout</h3>
+            </div>
+            <div class="modal-body">
+                <p>Your session will expire in <span id="countdown">60</span> seconds.</p>
+                <p>Do you want to continue?</p>
+            </div>
+            <div class="modal-actions">
+                <button id="extendSession" class="btn btn-primary">Extend Session</button>
+                <button id="logoutNow" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1>📊 MARKWEB MANAGER DASHBOARD</h1>
+                <p class="subtitle">Client Management System</p>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span class="user-name" id="managerName">Administrator</span>
+                    <span class="user-role">Manager</span>
+                </div>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="btn-icon" title="Refresh Data">
+                        <span>🔄</span>
+                    </button>
+                    <button id="exportBtn" class="btn-icon" title="Export Data">
+                        <span>📤</span>
+                    </button>
+                    <button id="logoutBtn" class="btn-logout" title="Logout">
+                        <span>🚪 Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stats Overview -->
+    <section class="stats-section">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <h3 id="totalUsers">0</h3>
+                    <p>Total Users</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📝</div>
+                <div class="stat-content">
+                    <h3 id="totalRegistrations">0</h3>
+                    <p>Registrations</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🕒</div>
+                <div class="stat-content">
+                    <h3 id="activeToday">0</h3>
+                    <p>Active Today</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔒</div>
+                <div class="stat-content">
+                    <h3 id="failedAttempts">0</h3>
+                    <p>Security Events</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- Controls -->
+            <div class="controls-section">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search users by name, email, or phone...">
+                    <button id="searchBtn" class="btn-search">🔍 Search</button>
+                </div>
+                <div class="filter-controls">
+                    <select id="filterStatus">
+                        <option value="all">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                    <select id="sortBy">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="name">By Name</option>
+                    </select>
+                    <button id="clearFilters" class="btn-secondary">Clear Filters</button>
+                </div>
+            </div>
+
+            <!-- Users Table -->
+            <div class="table-section">
+                <div class="table-header">
+                    <h2>👥 Client Registrations</h2>
+                    <div class="table-info">
+                        <span id="tableCount">0</span> users found
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="usersTable" class="users-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="name">User Name</th>
+                                <th data-sort="email">Email</th>
+                                <th data-sort="phone">Phone</th>
+                                <th data-sort="gender">Gender</th>
+                                <th data-sort="education">Education</th>
+                                <th data-sort="registrationDate">Registered</th>
+                                <th data-sort="lastLogin">Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <div class="pagination">
+                        <button id="prevPage" class="btn-pagination" disabled>← Previous</button>
+                        <span class="page-info">Page <span id="currentPage">1</span> of <span id="totalPages">1</span></span>
+                        <button id="nextPage" class="btn-pagination" disabled>Next →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Logs -->
+            <div class="logs-section">
+                <div class="section-header">
+                    <h2>🔐 Security Logs</h2>
+                    <button id="clearLogs" class="btn-secondary">Clear Logs</button>
+                </div>
+                <div class="logs-container" id="securityLogs">
+                    <!-- Security logs will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- User Details Modal -->
+    <div id="userModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>👤 User Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="userDetailsContent">
+                    <!-- User details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add this to the header-right section in manager-dashboard.html -->
+<div class="header-actions">
+    <!-- Existing buttons... -->
+    <button id="manageManagersBtn" class="btn-icon" title="Manage Managers" style="display: none;">
+        <span>👥</span>
+    </button>
+</div>
+
+<script>
+// Add this script to manager-dashboard.html
+document.addEventListener('DOMContentLoaded', function() {
+    const manageManagersBtn = document.getElementById('manageManagersBtn');
+    const session = JSON.parse(localStorage.getItem('manager_session') || '{}');
+    const authorizedManagers = ['owner', 'helper'];
+    
+    if (authorizedManagers.includes(session.username)) {
+        manageManagersBtn.style.display = 'block';
+        manageManagersBtn.addEventListener('click', function() {
+            window.location.href = 'manager-management.html';
+        });
+    }
+});
+</script>
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <div class="footer-content">
+            <p>🔒 <strong>MARKWEB Manager System</strong> | Session: <span id="sessionTimer">60:00</span> | 
+               Last Update: <span id="lastUpdate">--:--:--</span></p>
+        </div>
+    </footer>
+
+    <script src="manager-dashboard.js"></script>
+</body>
+</html>

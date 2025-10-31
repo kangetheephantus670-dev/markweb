@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Management - MARKWEB</title>
+    <link rel="stylesheet" href="manager-management.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="management-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1>👥 MANAGER MANAGEMENT</h1>
+                <p class="subtitle">Add and Manage System Administrators</p>
+            </div>
+            <div class="header-right">
+                <a href="manager-dashboard.html" class="btn btn-secondary">← Back to Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="management-main">
+        <div class="container">
+            <!-- Add New Manager Form -->
+            <section class="form-section">
+                <div class="section-header">
+                    <h2>➕ Add New Manager</h2>
+                    <p>Create new administrator accounts with specific permissions</p>
+                </div>
+
+                <form id="addManagerForm" class="manager-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="newManagerId">Manager ID *</label>
+                            <input type="text" id="newManagerId" name="managerId" required 
+                                   placeholder="Enter unique manager ID">
+                            <div class="error-message" id="managerIdError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newManagerName">Full Name *</label>
+                            <input type="text" id="newManagerName" name="fullName" required 
+                                   placeholder="Enter full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newManagerEmail">Email Address *</label>
+                            <input type="email" id="newManagerEmail" name="email" required 
+                                   placeholder="manager@company.com">
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="newManagerPassword">Security Key *</label>
+                            <div class="password-container">
+                                <input type="password" id="newManagerPassword" name="password" required 
+                                       placeholder="Create secure password" minlength="8">
+                                <button type="button" class="toggle-password" id="toggleNewPassword">
+                                    <span class="eye-icon">👁️</span>
+                                </button>
+                            </div>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar" id="strengthBar"></div>
+                            </div>
+                            <div class="error-message" id="passwordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="managerRole">Access Level *</label>
+                            <select id="managerRole" name="role" required>
+                                <option value="">Select access level</option>
+                                <option value="super_admin">Super Administrator</option>
+                                <option value="admin">Administrator</option>
+                                <option value="viewer">Viewer (Read Only)</option>
+                                <option value="support">Support Staff</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="managerDepartment">Department</label>
+                            <input type="text" id="managerDepartment" name="department" 
+                                   placeholder="e.g., IT, Sales, Support">
+                        </div>
+                    </div>
+
+                    <!-- Permissions Section -->
+                    <div class="permissions-section">
+                        <h3>🔐 System Permissions</h3>
+                        <div class="permissions-grid">
+                            <label class="permission-item">
+                                <input type="checkbox" name="permissions" value="view_users" checked>
+                                <span class="checkmark"></span>
+                                View Client Data
+                            </label>
+                            <label class="permission-item">
+                                <input type="checkbox" name="permissions" value="export_data">
+                                <span class="checkmark"></span>
+                                Export Data
+                            </label>
+                            <label class="permission-item">
+                                <input type="checkbox" name="permissions" value="manage_managers">
+                                <span class="checkmark"></span>
+                                Manage Other Managers
+                            </label>
+                            <label class="permission-item">
+                                <input type="checkbox" name="permissions" value="delete_users">
+                                <span class="checkmark"></span>
+                                Delete Users
+                            </label>
+                            <label class="permission-item">
+                                <input type="checkbox" name="permissions" value="system_settings">
+                                <span class="checkmark"></span>
+                                System Settings
+                            </label>
+                            <label class="permission-item">
+                                <input type="checkbox" name="permissions" value="view_logs">
+                                <span class="checkmark"></span>
+                                View Security Logs
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                        <button type="submit" class="btn btn-primary" id="createManagerBtn">
+                            <span class="btn-text">Create Manager Account</span>
+                            <span class="btn-loading" style="display: none;">Creating...</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Existing Managers List -->
+            <section class="managers-list-section">
+                <div class="section-header">
+                    <h2>📋 Existing Managers</h2>
+                    <p>Manage current system administrators</p>
+                </div>
+
+                <div class="managers-grid" id="managersGrid">
+                    <!-- Managers will be loaded here -->
+                </div>
+
+                <div class="list-actions">
+                    <button id="refreshManagers" class="btn btn-secondary">🔄 Refresh List</button>
+                    <button id="exportManagers" class="btn btn-primary">📤 Export to CSV</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Edit Manager Modal -->
+    <div id="editManagerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>✏️ Edit Manager</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editManagerForm">
+                    <div id="editManagerContent">
+                        <!-- Edit form will be loaded here -->
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="management-footer">
+        <div class="footer-content">
+            <p>🔒 <strong>MARKWEB Manager System</strong> | Authorized Access Only</p>
+        </div>
+    </footer>
+
+    <script src="manager-management.js"></script>
+</body>
+</html>
